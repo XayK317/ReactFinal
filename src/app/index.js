@@ -42,27 +42,22 @@ export default function DiscoveriesScreen() {
     <SafeAreaView style={common.screen}>
       <ScrollView contentContainerStyle={common.page}>
         <View style={styles.top}>
-          <Text style={common.eyebrow}>FIELDNOTES / YOUR JOURNAL</Text>
-          <Pressable onPress={logOut} disabled={signingOut} accessibilityRole="button">
+          <Text style={common.heading}>Fieldnotes</Text>
+          <Pressable onPress={logOut} disabled={signingOut} accessibilityRole="button" style={styles.signOutButton}>
             <Text style={styles.signOut}>{signingOut ? 'Signing out...' : 'Sign out'}</Text>
           </Pressable>
         </View>
-        <Text style={[common.heading, { marginTop: 24 }]}>The world, noticed.</Text>
-        <Text style={[common.body, { marginTop: 8, marginBottom: 22 }]}>
-          A home for the good things you find out there.
-        </Text>
-        <Button title="+  Add a discovery" onPress={() => router.push('/discovery')} />
+        <Button title="Add a discovery" onPress={() => router.push('/discovery')} style={{ marginTop: 24 }} />
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Your discoveries</Text>
-          <Text style={styles.count}>{items.length} {items.length === 1 ? 'ENTRY' : 'ENTRIES'}</Text>
+          <Text style={styles.count}>{items.length} {items.length === 1 ? 'entry' : 'entries'}</Text>
         </View>
         <ErrorMessage message={error} />
         {loading ? <View style={{ height: 140 }}><Loading label="Gathering your notes..." /></View> : null}
         {!loading && !error && items.length === 0 ? (
           <View style={[common.card, styles.empty]}>
-            <Text style={styles.emptyIcon}>✳</Text>
-            <Text style={styles.emptyTitle}>Nothing here yet.</Text>
-            <Text style={[common.body, { textAlign: 'center' }]}>Take a photo, pin your location, and save your first little discovery.</Text>
+            <Text style={styles.emptyTitle}>No discoveries yet</Text>
+            <Text style={[common.body, { textAlign: 'center' }]}>Add a photo and location to save your first discovery.</Text>
           </View>
         ) : null}
         {!loading && groupDiscoveries(items).map((group) => (
@@ -77,12 +72,12 @@ export default function DiscoveriesScreen() {
                   onPress={() => router.push({ pathname: '/discovery', params: { id: item.id } })}
                   style={[common.card, styles.discovery]}>
                   {uri ? <Image source={{ uri }} style={styles.photo} /> : (
-                    <View style={[styles.photo, styles.photoMissing]}><Text style={styles.photoMissingText}>PHOTO ON ORIGINAL DEVICE</Text></View>
+                    <View style={[styles.photo, styles.photoMissing]}><Text style={styles.photoMissingText}>Photo on original device</Text></View>
                   )}
                   <View style={styles.cardContent}>
                     <Text style={styles.cardDate}>{new Date(item.createdAt).toLocaleDateString()}</Text>
                     <Text style={styles.cardTitle}>{item.title}</Text>
-                    <Text style={common.body} numberOfLines={2}>{item.description || 'A little moment worth remembering.'}</Text>
+                    {item.description ? <Text style={common.body} numberOfLines={2}>{item.description}</Text> : null}
                     <Text style={styles.coordinates}>{item.latitude.toFixed(4)}°, {item.longitude.toFixed(4)}°  →</Text>
                   </View>
                 </Pressable>
@@ -97,20 +92,20 @@ export default function DiscoveriesScreen() {
 
 const styles = StyleSheet.create({
   top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
-  signOut: { color: colors.green, fontWeight: '700', fontSize: 13 },
-  sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 36, marginBottom: 16 },
-  sectionTitle: { fontWeight: '800', color: colors.ink, fontSize: 19 },
-  count: { color: colors.muted, fontSize: 10, fontWeight: '800', letterSpacing: 1 },
-  groupTitle: { color: colors.green, fontSize: 14, fontWeight: '800', marginBottom: 12 },
-  empty: { alignItems: 'center', padding: 32, gap: 10 },
-  emptyIcon: { color: colors.green, fontSize: 42 },
-  emptyTitle: { color: colors.ink, fontWeight: '800', fontSize: 20 },
-  discovery: { overflow: 'hidden', marginBottom: 18 },
+  signOutButton: { minHeight: 44, justifyContent: 'center' },
+  signOut: { color: colors.green, fontWeight: '700', fontSize: 14 },
+  sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 28, marginBottom: 16 },
+  sectionTitle: { fontWeight: '700', color: colors.ink, fontSize: 20 },
+  count: { color: colors.muted, fontSize: 13 },
+  groupTitle: { color: colors.ink, fontSize: 16, fontWeight: '700', marginBottom: 10 },
+  empty: { alignItems: 'center', padding: 24, gap: 8 },
+  emptyTitle: { color: colors.ink, fontWeight: '700', fontSize: 17 },
+  discovery: { overflow: 'hidden', marginBottom: 16 },
   photo: { width: '100%', height: 210, backgroundColor: '#dce6d5' },
   photoMissing: { alignItems: 'center', justifyContent: 'center' },
-  photoMissingText: { color: colors.green, fontWeight: '800', fontSize: 11, letterSpacing: 1 },
-  cardContent: { padding: 20, gap: 6 },
-  cardDate: { fontSize: 11, letterSpacing: 1, fontWeight: '800', color: colors.green },
-  cardTitle: { fontSize: 22, fontWeight: '800', color: colors.ink },
+  photoMissingText: { color: colors.green, fontWeight: '700', fontSize: 13 },
+  cardContent: { padding: 16, gap: 6 },
+  cardDate: { fontSize: 13, color: colors.muted },
+  cardTitle: { fontSize: 19, fontWeight: '700', color: colors.ink },
   coordinates: { color: colors.green, fontSize: 12, fontWeight: '700', marginTop: 6 },
 });

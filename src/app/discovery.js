@@ -202,23 +202,20 @@ export default function DiscoveryScreen() {
   return (
     <SafeAreaView style={common.screen}>
       <ScrollView contentContainerStyle={common.page} keyboardShouldPersistTaps="handled">
-        <Pressable onPress={goBack} disabled={Boolean(busy)}><Text style={styles.back}>←  YOUR JOURNAL</Text></Pressable>
-        <Text style={[common.eyebrow, { marginTop: 30 }]}>{id ? 'A MOMENT YOU KEPT' : 'A NEW LITTLE FIND'}</Text>
-        <Text style={[common.heading, { marginTop: 8 }]}>{id ? 'Your discovery' : 'Make a note.'}</Text>
-        <Text style={[common.body, { marginTop: 8, marginBottom: 24 }]}>Give this moment a place in your journal.</Text>
+        <Pressable accessibilityRole="button" onPress={goBack} disabled={Boolean(busy)} style={styles.backButton}><Text style={styles.back}>← Back to discoveries</Text></Pressable>
+        <Text style={[common.heading, { marginTop: 16, marginBottom: 20 }]}>{id ? 'Edit discovery' : 'New discovery'}</Text>
         <View style={styles.imageBox}>
           {imageUri ? <Image source={{ uri: imageUri }} style={styles.image} /> : (
             <View style={styles.imagePlaceholder}>
-              <Text style={styles.imageSymbol}>✳</Text>
-              <Text style={styles.imageText}>{photoName ? 'Photo available on the device where it was taken.' : 'A photo makes it yours.'}</Text>
+              <Text style={styles.imageText}>{photoName ? 'Photo available on the device where it was taken.' : 'No photo yet'}</Text>
             </View>
           )}
         </View>
         <Button title={imageUri || photoName ? 'Retake photo' : 'Open camera'} onPress={openCamera} secondary disabled={Boolean(busy)} style={{ marginTop: 12, marginBottom: 25 }} />
-        <Field label="TITLE" value={title} onChangeText={setTitle} placeholder="What did you find?" maxLength={120} />
-        <Field label="THE STORY" value={description} onChangeText={setDescription} placeholder="A few details to remember it by..." multiline maxLength={2000} />
+        <Field label="Title" value={title} onChangeText={setTitle} placeholder="What did you find?" maxLength={120} />
+        <Field label="Story" value={description} onChangeText={setDescription} placeholder="Add a few details..." multiline maxLength={2000} />
         <View style={styles.categoryField}>
-          <Text style={styles.categoryLabel}>CATEGORY (OPTIONAL)</Text>
+          <Text style={styles.categoryLabel}>Category (optional)</Text>
           <View style={styles.categoryOptions}>
             {[{ value: '', label: 'None' }, ...categories].map((option) => (
               <Pressable
@@ -233,8 +230,8 @@ export default function DiscoveryScreen() {
             ))}
           </View>
         </View>
-        <View style={[common.card, styles.locationCard]}>
-          <Text style={styles.locationTitle}>LOCATION</Text>
+        <View style={styles.locationCard}>
+          <Text style={styles.locationTitle}>Location</Text>
           <Text style={[common.body, { marginVertical: 8 }]}>
             {location ? `${location.latitude.toFixed(6)}°, ${location.longitude.toFixed(6)}°` : 'No coordinates pinned yet.'}
           </Text>
@@ -250,21 +247,21 @@ export default function DiscoveryScreen() {
 }
 
 const styles = StyleSheet.create({
-  back: { color: colors.green, fontSize: 11, fontWeight: '800', letterSpacing: 1 },
-  imageBox: { borderRadius: 20, overflow: 'hidden', backgroundColor: '#dce6d5' },
+  backButton: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
+  back: { color: colors.green, fontSize: 14, fontWeight: '700' },
+  imageBox: { borderRadius: 10, overflow: 'hidden', backgroundColor: '#edf2ee' },
   image: { width: '100%', height: 240 },
-  imagePlaceholder: { height: 200, alignItems: 'center', justifyContent: 'center', padding: 24 },
-  imageSymbol: { fontSize: 42, color: colors.green },
-  imageText: { color: colors.green, textAlign: 'center', marginTop: 8 },
+  imagePlaceholder: { height: 160, alignItems: 'center', justifyContent: 'center', padding: 24 },
+  imageText: { color: colors.muted, textAlign: 'center' },
   categoryField: { marginBottom: 18 },
-  categoryLabel: { color: colors.ink, fontWeight: '800', fontSize: 12, letterSpacing: 0.5, marginBottom: 8 },
+  categoryLabel: { color: colors.ink, fontWeight: '700', fontSize: 14, marginBottom: 8 },
   categoryOptions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  categoryOption: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 15, borderRadius: 14, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.white },
+  categoryOption: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 15, borderRadius: 8, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.white },
   categorySelected: { backgroundColor: colors.green, borderColor: colors.green },
   categoryText: { color: colors.green, fontWeight: '700', fontSize: 14 },
   categorySelectedText: { color: colors.white },
-  locationCard: { padding: 18, marginBottom: 18 },
-  locationTitle: { color: colors.ink, fontWeight: '800', fontSize: 12, letterSpacing: 1 },
+  locationCard: { marginBottom: 18 },
+  locationTitle: { color: colors.ink, fontWeight: '700', fontSize: 14 },
   cameraScreen: { flex: 1, backgroundColor: '#14241d' },
   camera: { flex: 1 },
   cameraControls: { flexDirection: 'row', gap: 12, padding: 20 },
