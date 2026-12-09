@@ -17,7 +17,6 @@ export default function DiscoveriesScreen() {
   const [signingOut, setSigningOut] = useState(false);
 
   useEffect(() => {
-    setLoading(true);
     return subscribeToDiscoveries(user.uid, (nextItems) => {
       setItems(nextItems);
       setLoading(false);
