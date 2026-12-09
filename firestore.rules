@@ -14,7 +14,8 @@ service cloud.firestore {
           && data.description is string && data.description.size() <= 2000
           && data.latitude is number && data.latitude >= -90 && data.latitude <= 90
           && data.longitude is number && data.longitude >= -180 && data.longitude <= 180
-          && data.photoName is string && data.photoName.size() > 0 && data.photoName.size() <= 200
+          && data.photoName is string && data.photoName.size() <= 200
+          && data.photoName.matches('^[A-Za-z0-9_-]+[.]jpg$')
           && data.createdAt is number;
       }
 

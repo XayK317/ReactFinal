@@ -1,4 +1,4 @@
-import { collection, deleteDoc, doc, getDoc, onSnapshot, setDoc } from 'firebase/firestore';
+import { collection, deleteDoc, doc, getDoc, onSnapshot, setDoc, updateDoc } from 'firebase/firestore';
 import { db } from './firebase';
 
 function discoveriesFor(userId) {
@@ -25,8 +25,9 @@ export function newDiscoveryId(userId) {
   return doc(discoveriesFor(userId)).id;
 }
 
-export function saveDiscovery(userId, id, discovery) {
-  return setDoc(doc(discoveriesFor(userId), id), discovery);
+export function saveDiscovery(userId, id, discovery, isNew) {
+  const reference = doc(discoveriesFor(userId), id);
+  return isNew ? setDoc(reference, discovery) : updateDoc(reference, discovery);
 }
 
 export function deleteDiscovery(userId, id) {
