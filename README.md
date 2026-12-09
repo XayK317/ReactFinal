@@ -1,6 +1,6 @@
 # Fieldnotes
 
-A tiny journal for cool things you find outside. Take a photo, pin where you found it, and save the story. Optionally label discoveries as Travel, Nature, Landmarks, or Scavenger hunts to group their cards. You can edit or delete your discoveries whenever you want.
+Take a photo, pin where you found it, and save the story. Optionally label discoveries as Travel, Nature, Landmarks, or Scavenger hunts to group their cards. You can edit or delete your discoveries whenever you want.
 
 ## Get it running
 
