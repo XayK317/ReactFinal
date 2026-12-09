@@ -28,6 +28,11 @@ export default function DiscoveryScreen() {
   const [error, setError] = useState('');
   const [settingsHint, setSettingsHint] = useState(false);
 
+  function goBack() {
+    if (router.canGoBack()) router.back();
+    else router.replace('/');
+  }
+
   useEffect(() => {
     if (!id) return undefined;
     let active = true;
@@ -144,7 +149,7 @@ export default function DiscoveryScreen() {
         Alert.alert('Saved, but cleanup failed', `The old local photo could not be removed: ${cause.message}`);
       }
     }
-    router.back();
+    goBack();
   }
 
   function confirmDelete() {
@@ -169,12 +174,12 @@ export default function DiscoveryScreen() {
     } catch (cause) {
       Alert.alert('Entry deleted', `The local photo could not be removed: ${cause.message}`);
     }
-    router.back();
+    goBack();
   }
 
   if (loading) return <Loading label="Finding your note..." />;
   if (loadError) {
-    return <SafeAreaView style={common.screen}><View style={common.page}><ErrorMessage message={loadError} /><Button title="Go back" onPress={() => router.back()} /></View></SafeAreaView>;
+    return <SafeAreaView style={common.screen}><View style={common.page}><ErrorMessage message={loadError} /><Button title="Go back" onPress={goBack} /></View></SafeAreaView>;
   }
   if (cameraOpen) {
     return (
@@ -193,7 +198,7 @@ export default function DiscoveryScreen() {
   return (
     <SafeAreaView style={common.screen}>
       <ScrollView contentContainerStyle={common.page} keyboardShouldPersistTaps="handled">
-        <Pressable onPress={() => router.back()} disabled={Boolean(busy)}><Text style={styles.back}>←  YOUR JOURNAL</Text></Pressable>
+        <Pressable onPress={goBack} disabled={Boolean(busy)}><Text style={styles.back}>←  YOUR JOURNAL</Text></Pressable>
         <Text style={[common.eyebrow, { marginTop: 30 }]}>{id ? 'A MOMENT YOU KEPT' : 'A NEW LITTLE FIND'}</Text>
         <Text style={[common.heading, { marginTop: 8 }]}>{id ? 'Your discovery' : 'Make a note.'}</Text>
         <Text style={[common.body, { marginTop: 8, marginBottom: 24 }]}>Give this moment a place in your journal.</Text>

@@ -13,12 +13,11 @@ const config = {
 
 export const isFirebaseConfigured = Object.values(config).every(Boolean);
 
-const app = isFirebaseConfigured
-  ? (getApps()[0] || initializeApp(config))
-  : null;
+const existingApp = getApps().find((item) => item.name === '[DEFAULT]');
+const app = isFirebaseConfigured ? (existingApp || initializeApp(config)) : null;
 
 export const auth = app
-  ? (Platform.OS === 'web'
+  ? (Platform.OS === 'web' || existingApp
       ? getAuth(app)
       : initializeAuth(app, { persistence: getReactNativePersistence(AsyncStorage) }))
   : null;
