@@ -1,7 +1,8 @@
 {
   "expo": {
-    "name": "ReactFinal",
-    "slug": "ReactFinal",
+    "name": "Fieldnotes",
+    "slug": "fieldnotes-discoveries",
+    "scheme": "fieldnotes",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -21,7 +22,21 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Fieldnotes to photograph your discoveries.",
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow Fieldnotes to record where you found a discovery."
+        }
+      ]
     ]
   }
 }
