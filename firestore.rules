@@ -8,8 +8,9 @@ service cloud.firestore {
 
       function validDiscovery() {
         let data = request.resource.data;
-        return data.keys().hasOnly(['title', 'description', 'latitude', 'longitude', 'photoName', 'createdAt'])
+        return data.keys().hasOnly(['title', 'description', 'category', 'latitude', 'longitude', 'photoName', 'createdAt'])
           && data.keys().hasAll(['title', 'description', 'latitude', 'longitude', 'photoName', 'createdAt'])
+          && (!('category' in data) || data.category in ['', 'travel', 'nature', 'landmarks', 'scavenger hunts'])
           && data.title is string && data.title.size() > 0 && data.title.size() <= 120
           && data.description is string && data.description.size() <= 2000
           && data.latitude is number && data.latitude >= -90 && data.latitude <= 90

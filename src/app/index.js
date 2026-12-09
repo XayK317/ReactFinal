@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button, colors, common, ErrorMessage, Loading } from '../components/ui';
+import { groupDiscoveries } from '../lib/categories';
 import { subscribeToDiscoveries } from '../lib/discoveries';
 import { auth } from '../lib/firebase';
 import { localPhotoUri } from '../lib/photos';
@@ -64,26 +65,31 @@ export default function DiscoveriesScreen() {
             <Text style={[common.body, { textAlign: 'center' }]}>Take a photo, pin your location, and save your first little discovery.</Text>
           </View>
         ) : null}
-        {!loading && items.map((item) => {
-          const uri = localPhotoUri(user.uid, item.photoName);
-          return (
-            <Pressable
-              key={item.id}
-              accessibilityRole="button"
-              onPress={() => router.push({ pathname: '/discovery', params: { id: item.id } })}
-              style={[common.card, styles.discovery]}>
-              {uri ? <Image source={{ uri }} style={styles.photo} /> : (
-                <View style={[styles.photo, styles.photoMissing]}><Text style={styles.photoMissingText}>PHOTO ON ORIGINAL DEVICE</Text></View>
-              )}
-              <View style={styles.cardContent}>
-                <Text style={styles.cardDate}>{new Date(item.createdAt).toLocaleDateString()}</Text>
-                <Text style={styles.cardTitle}>{item.title}</Text>
-                <Text style={common.body} numberOfLines={2}>{item.description || 'A little moment worth remembering.'}</Text>
-                <Text style={styles.coordinates}>{item.latitude.toFixed(4)}°, {item.longitude.toFixed(4)}°  →</Text>
-              </View>
-            </Pressable>
-          );
-        })}
+        {!loading && groupDiscoveries(items).map((group) => (
+          <View key={group.label}>
+            <Text accessibilityRole="header" style={styles.groupTitle}>{group.label}</Text>
+            {group.items.map((item) => {
+              const uri = localPhotoUri(user.uid, item.photoName);
+              return (
+                <Pressable
+                  key={item.id}
+                  accessibilityRole="button"
+                  onPress={() => router.push({ pathname: '/discovery', params: { id: item.id } })}
+                  style={[common.card, styles.discovery]}>
+                  {uri ? <Image source={{ uri }} style={styles.photo} /> : (
+                    <View style={[styles.photo, styles.photoMissing]}><Text style={styles.photoMissingText}>PHOTO ON ORIGINAL DEVICE</Text></View>
+                  )}
+                  <View style={styles.cardContent}>
+                    <Text style={styles.cardDate}>{new Date(item.createdAt).toLocaleDateString()}</Text>
+                    <Text style={styles.cardTitle}>{item.title}</Text>
+                    <Text style={common.body} numberOfLines={2}>{item.description || 'A little moment worth remembering.'}</Text>
+                    <Text style={styles.coordinates}>{item.latitude.toFixed(4)}°, {item.longitude.toFixed(4)}°  →</Text>
+                  </View>
+                </Pressable>
+              );
+            })}
+          </View>
+        ))}
       </ScrollView>
     </SafeAreaView>
   );
@@ -95,6 +101,7 @@ const styles = StyleSheet.create({
   sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 36, marginBottom: 16 },
   sectionTitle: { fontWeight: '800', color: colors.ink, fontSize: 19 },
   count: { color: colors.muted, fontSize: 10, fontWeight: '800', letterSpacing: 1 },
+  groupTitle: { color: colors.green, fontSize: 14, fontWeight: '800', marginBottom: 12 },
   empty: { alignItems: 'center', padding: 32, gap: 10 },
   emptyIcon: { color: colors.green, fontSize: 42 },
   emptyTitle: { color: colors.ink, fontWeight: '800', fontSize: 20 },

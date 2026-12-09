@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Alert, Image, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button, colors, common, ErrorMessage, Field, Loading } from '../components/ui';
+import { categories } from '../lib/categories';
 import { deleteDiscovery, getDiscovery, newDiscoveryId, saveDiscovery } from '../lib/discoveries';
 import { deleteLocalPhoto, localPhotoUri, saveLocalPhoto } from '../lib/photos';
 import { useSession } from '../lib/session';
@@ -18,6 +19,7 @@ export default function DiscoveryScreen() {
   const [cameraReady, setCameraReady] = useState(false);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
+  const [category, setCategory] = useState('');
   const [location, setLocation] = useState(null);
   const [photoName, setPhotoName] = useState('');
   const [capturedUri, setCapturedUri] = useState('');
@@ -40,6 +42,7 @@ export default function DiscoveryScreen() {
       if (!active) return;
       setTitle(item.title);
       setDescription(item.description);
+      setCategory(item.category || '');
       setLocation({ latitude: item.latitude, longitude: item.longitude });
       setPhotoName(item.photoName);
       setCreatedAt(item.createdAt);
@@ -124,6 +127,7 @@ export default function DiscoveryScreen() {
       await saveDiscovery(user.uid, discoveryId, {
         title: title.trim(),
         description: description.trim(),
+        category,
         latitude: location.latitude,
         longitude: location.longitude,
         photoName: nextPhotoName,
@@ -213,6 +217,22 @@ export default function DiscoveryScreen() {
         <Button title={imageUri || photoName ? 'Retake photo' : 'Open camera'} onPress={openCamera} secondary disabled={Boolean(busy)} style={{ marginTop: 12, marginBottom: 25 }} />
         <Field label="TITLE" value={title} onChangeText={setTitle} placeholder="What did you find?" maxLength={120} />
         <Field label="THE STORY" value={description} onChangeText={setDescription} placeholder="A few details to remember it by..." multiline maxLength={2000} />
+        <View style={styles.categoryField}>
+          <Text style={styles.categoryLabel}>CATEGORY (OPTIONAL)</Text>
+          <View style={styles.categoryOptions}>
+            {[{ value: '', label: 'None' }, ...categories].map((option) => (
+              <Pressable
+                key={option.label}
+                accessibilityRole="radio"
+                accessibilityState={{ checked: category === option.value, disabled: Boolean(busy) }}
+                disabled={Boolean(busy)}
+                onPress={() => setCategory(option.value)}
+                style={[styles.categoryOption, category === option.value && styles.categorySelected]}>
+                <Text style={[styles.categoryText, category === option.value && styles.categorySelectedText]}>{option.label}</Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
         <View style={[common.card, styles.locationCard]}>
           <Text style={styles.locationTitle}>LOCATION</Text>
           <Text style={[common.body, { marginVertical: 8 }]}>
@@ -236,6 +256,13 @@ const styles = StyleSheet.create({
   imagePlaceholder: { height: 200, alignItems: 'center', justifyContent: 'center', padding: 24 },
   imageSymbol: { fontSize: 42, color: colors.green },
   imageText: { color: colors.green, textAlign: 'center', marginTop: 8 },
+  categoryField: { marginBottom: 18 },
+  categoryLabel: { color: colors.ink, fontWeight: '800', fontSize: 12, letterSpacing: 0.5, marginBottom: 8 },
+  categoryOptions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  categoryOption: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 15, borderRadius: 14, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.white },
+  categorySelected: { backgroundColor: colors.green, borderColor: colors.green },
+  categoryText: { color: colors.green, fontWeight: '700', fontSize: 14 },
+  categorySelectedText: { color: colors.white },
   locationCard: { padding: 18, marginBottom: 18 },
   locationTitle: { color: colors.ink, fontWeight: '800', fontSize: 12, letterSpacing: 1 },
   cameraScreen: { flex: 1, backgroundColor: '#14241d' },
